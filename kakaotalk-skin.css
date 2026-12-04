@@ -299,8 +299,6 @@ select#senderSel{background:#fff; color:#191919; border:1px solid var(--line)}
   *{animation-duration:.01ms !important; transition-duration:.01ms !important}
 }
 
-
-
 /* The Bangbang School room UI. Keep the existing markup and behavior portable. */
 :root {
   --room-ink: #242830;
@@ -397,7 +395,7 @@ body {
   border-radius: 5px 13px 13px;
   box-shadow: 0 1px 2px #2129420a;
 }
-.msg.mine .content { background: var(--room-accent-soft); }
+.meta .who { color: var(--room-ink) !important; }
 .time, .daysep, .badge, .empty { color: var(--room-muted); }
 .replybtn { color: var(--room-muted); }
 .msg:focus-within .replybtn { opacity: 1; }
@@ -438,6 +436,19 @@ select#senderSel, .attachbtn, #input { border-color: var(--room-divider); }
   border-radius: 22px;
   box-shadow: 0 16px 48px #453a2012;
 }
+.gate-mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  color: var(--room-ink);
+  background: var(--room-accent);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -.04em;
+}
 .gate h2 {
   margin-bottom: 9px;
   color: var(--room-ink);
@@ -447,6 +458,13 @@ select#senderSel, .attachbtn, #input { border-color: var(--room-divider); }
   word-break: keep-all;
 }
 .gate p { color: var(--room-muted); font-size: 14px; margin-bottom: 22px; }
+.gate label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--room-ink);
+  font-size: 13px;
+  font-weight: 650;
+}
 .gate input, .gate button { min-height: 48px; font-size: 16px; }
 .gate input {
   color: var(--room-ink);
@@ -485,3 +503,4 @@ select#senderSel, .attachbtn, #input { border-color: var(--room-divider); }
   #sendBtn { min-width: 55px; padding-inline: 8px; }
   .hint { display: none; }
 }
+
