@@ -299,3 +299,189 @@ select#senderSel{background:#fff; color:#191919; border:1px solid var(--line)}
   *{animation-duration:.01ms !important; transition-duration:.01ms !important}
 }
 
+
+
+/* The Bangbang School room UI. Keep the existing markup and behavior portable. */
+:root {
+  --room-ink: #242830;
+  --room-muted: #576273;
+  --room-divider: #dde3ea;
+  --room-surface: #ffffff;
+  --room-canvas: #eef2f7;
+  --room-accent: #f7d76a;
+  --room-accent-soft: #fff4cc;
+  --room-focus: #305da6;
+}
+
+body {
+  color: var(--room-ink);
+  background: var(--room-canvas);
+}
+:focus-visible {
+  outline: 2px solid var(--room-focus);
+  outline-offset: 3px;
+}
+
+.sidebar {
+  width: 252px;
+  flex-basis: 252px;
+  background: var(--room-surface);
+  border-color: var(--room-divider);
+  gap: 16px;
+  padding: 18px 14px 14px;
+}
+.brand {
+  gap: 10px;
+  padding: 4px 4px 15px;
+  border-color: var(--room-divider);
+}
+.brand .logo {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  background: var(--room-accent-soft);
+  border-radius: 10px;
+  font-size: 17px;
+}
+.brand b { color: var(--room-ink); font-size: 15px; letter-spacing: -.02em; }
+.brand small, .room .rdesc, .rooms .label, .sidefoot a, .sidefoot .who {
+  color: var(--room-muted);
+}
+.rooms .label { letter-spacing: 0; font-size: 12px; }
+.room {
+  color: var(--room-ink);
+  min-height: 44px;
+  padding: 9px 10px;
+}
+.room:hover { background: var(--room-canvas); }
+.room.active { background: var(--room-accent-soft); color: var(--room-ink); }
+.room.active .rdesc { color: var(--room-muted); }
+.sidefoot { border-color: var(--room-divider); }
+
+.topbar {
+  min-height: 68px;
+  padding: 10px 24px;
+  background: var(--room-surface);
+  border-color: var(--room-divider);
+}
+.roomtitle h1 { color: var(--room-ink); font-size: 18px; }
+.roomtitle h1 .hash, .roomtitle p { color: var(--room-muted); }
+.members-btn {
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid var(--room-divider);
+  border-radius: 9px;
+  background: var(--room-surface);
+  color: var(--room-ink);
+}
+.members-btn:hover { background: var(--room-canvas); }
+.pill.live {
+  color: #225a46;
+  border-color: #cce5da;
+  background: #eff8f3;
+}
+
+.messages {
+  min-height: 0;
+  padding: 24px max(22px, calc((100% - 880px) / 2)) 12px;
+  background: var(--room-canvas);
+}
+.msg { padding: 8px 5px; }
+.avatar { border-radius: 12px; border-color: var(--room-divider); }
+.content {
+  color: var(--room-ink);
+  font-size: 15px;
+  line-height: 1.65;
+  padding: 9px 12px;
+  border-color: var(--room-divider);
+  border-radius: 5px 13px 13px;
+  box-shadow: 0 1px 2px #2129420a;
+}
+.msg.mine .content { background: var(--room-accent-soft); }
+.time, .daysep, .badge, .empty { color: var(--room-muted); }
+.replybtn { color: var(--room-muted); }
+.msg:focus-within .replybtn { opacity: 1; }
+
+.composer {
+  padding: 12px max(22px, calc((100% - 880px) / 2)) max(12px, env(safe-area-inset-bottom));
+  border-color: var(--room-divider);
+  background: var(--room-surface);
+}
+select#senderSel, .attachbtn, #input, #sendBtn {
+  min-height: 44px;
+  border-radius: 10px;
+}
+select#senderSel, .attachbtn, #input { border-color: var(--room-divider); }
+#input { min-width: 0; padding: 10px 11px; }
+#input::placeholder { color: var(--room-muted); }
+#input:focus, .gate input:focus {
+  border-color: var(--room-focus);
+  box-shadow: 0 0 0 3px #305da622;
+}
+#sendBtn { color: var(--room-ink); background: var(--room-accent); white-space: nowrap; }
+#sendBtn:hover { background: #efcc54; }
+.hint { color: var(--room-muted); }
+.panel header, .panel footer { border-color: var(--room-divider); }
+.panel footer, .prow .prole { color: var(--room-muted); }
+
+.gate {
+  background: radial-gradient(ellipse at 50% 24%, #fff4cd 0%, #f7f5ee 58%);
+  padding: max(16px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  overflow-y: auto;
+}
+.gate .card {
+  max-width: 420px;
+  margin: auto 0;
+  padding: clamp(22px, 6vw, 36px);
+  border: 1px solid #eae4d3;
+  border-radius: 22px;
+  box-shadow: 0 16px 48px #453a2012;
+}
+.gate h2 {
+  margin-bottom: 9px;
+  color: var(--room-ink);
+  font-size: clamp(20px, 5vw, 25px);
+  letter-spacing: -.04em;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+.gate p { color: var(--room-muted); font-size: 14px; margin-bottom: 22px; }
+.gate input, .gate button { min-height: 48px; font-size: 16px; }
+.gate input {
+  color: var(--room-ink);
+  background: var(--room-surface);
+  border-color: var(--room-divider);
+}
+.gate input::placeholder { color: var(--room-muted); }
+.gate button { color: var(--room-ink); background: var(--room-accent); }
+.gate button:hover { background: #efcc54; }
+.gate .err { min-height: 0; }
+.gate .err:empty { margin-top: 0; }
+
+@media (max-width: 760px) {
+  .sidebar { width: min(284px, 86vw); }
+  .topbar {
+    gap: 8px;
+    min-height: 62px;
+    padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  }
+  .menu-btn {
+    flex: 0 0 44px;
+    min-height: 44px;
+    border-radius: 9px;
+    color: var(--room-ink);
+    background: var(--room-canvas);
+  }
+  .members-btn { min-height: 44px; }
+  .roomtitle h1 { font-size: 16px; }
+  .roomtitle h1 > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .messages { padding: 14px 10px 8px; }
+  .composer { padding: 9px 10px max(9px, env(safe-area-inset-bottom)); }
+  .crow { column-gap: 6px; }
+  select#senderSel { max-width: 74px; }
+  .attachbtn { width: 44px; padding: 0; }
+  #input { font-size: 16px; }
+  #sendBtn { min-width: 55px; padding-inline: 8px; }
+  .hint { display: none; }
+}
