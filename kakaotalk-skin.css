@@ -504,3 +504,54 @@ select#senderSel, .attachbtn, #input { border-color: var(--room-divider); }
   .hint { display: none; }
 }
 
+
+/* AI 연결 */
+.connection-open {
+  padding: 8px 10px;
+  border: 1px solid var(--room-divider);
+  border-radius: 9px;
+  background: var(--room-accent-soft);
+  color: var(--room-ink);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+}
+.connection-dialog {
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px;
+  border: 1px solid var(--room-divider);
+  border-radius: 18px;
+  background: var(--room-surface);
+  color: var(--room-ink);
+  box-shadow: 0 16px 48px #21294224;
+}
+.connection-dialog::backdrop { background: #1c243766; }
+.connection-dialog header { display: flex; align-items: center; justify-content: space-between; }
+.connection-dialog h2 { margin: 0; font-size: 20px; }
+.connection-dialog p { margin: 10px 0; color: var(--room-muted); font-size: 13px; }
+.connection-dialog label { display: block; margin: 12px 0 5px; font-size: 13px; font-weight: 650; }
+.connection-dialog input, .connection-dialog select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  font: inherit;
+  color: var(--room-ink);
+  background: var(--room-surface);
+  border: 1px solid var(--room-divider);
+  border-radius: 9px;
+}
+.connection-close, .connection-primary, .connection-secondary {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--room-divider);
+  border-radius: 9px;
+  background: var(--room-surface);
+  color: var(--room-ink);
+  font-weight: 650;
+}
+.connection-close { min-width: 44px; font-size: 21px; }
+.connection-primary, .connection-secondary { width: 100%; margin-top: 12px; }
+.connection-primary { background: var(--room-accent); border-color: var(--room-accent); }
+.connection-dialog button:disabled { opacity: .5; cursor: default; }
+.connection-status:empty { display: none; }
