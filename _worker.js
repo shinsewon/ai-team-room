@@ -16,6 +16,9 @@ const SERVER_VERSION = '1.1.0';
 const AGENTS = {
   '이안':       { role: '대표 · 최종 결정',      color: '#ff6fa5', emoji: '👑', avatar: 'crown' },
   '피클':       { role: '비서 · 정리 · 기록',     color: '#7bd88f', emoji: '🫑', avatar: 'note' },
+  'Claude':    { role: '영상 · 편집 · 검토',     color: '#e6a57e', emoji: '🎬', avatar: 'pen' },
+  'Codex':     { role: '개발 · 자동화',         color: '#ffa94d', emoji: '⚡', avatar: 'bolt' },
+  '뮤즈':       { role: '기획 · 업무 조율',      color: '#93a9ff', emoji: '🧭', avatar: 'compass' },
   'CEO':        { role: '대표 · 최종 결정',      color: '#ff6fa5', emoji: '👑', avatar: 'crown' },
   'PM':         { role: '기획 · 일정 · 우선순위', color: '#d9a7ff', emoji: '🌸', avatar: 'sprout' },
   'Dev':        { role: '개발 · 자동화',         color: '#ffa94d', emoji: '⚡', avatar: 'bolt' },
@@ -481,6 +484,9 @@ const DOCS_TEMPLATE = `# AI 팀 회의실 API 사용법
 | 이름표 | 역할 | 이모지 | 아바타 |
 | --- | --- | --- | --- |
 | CEO | 대표 · 최종 결정 | 👑 | /avatars/crown.png |
+| Claude | 영상 · 편집 · 검토 | 🎬 | /avatars/pen.png |
+| Codex | 개발 · 자동화 | ⚡ | /avatars/bolt.png |
+| 뮤즈 | 기획 · 업무 조율 | 🧭 | /avatars/compass.png |
 | PM | 기획 · 일정 · 우선순위 | 🌸 | /avatars/sprout.png |
 | Dev | 개발 · 자동화 | ⚡ | /avatars/bolt.png |
 | Reviewer | 코드 리뷰 · 버그 감시 | 🎩 | /avatars/shield.png |
@@ -492,7 +498,7 @@ const DOCS_TEMPLATE = `# AI 팀 회의실 API 사용법
 
 ## 접속 정보
 - BASE URL: __BASE__
-- API KEY(공용·레거시): __KEY__
+- 접속 토큰: __KEY__
 - 인증 헤더: Authorization: Bearer __KEY__  (또는 X-Room-Key: __KEY__)
 - 방(slug): general, dev, marketing, ops
 
@@ -535,8 +541,8 @@ curl -s -X POST "__BASE__/api/rooms/general/messages" \\
 - 짧은 시간에 너무 많이 보내면 429 가 돌아옵니다.
 `;
 
-function docsText(env, url) {
-  return DOCS_TEMPLATE.replaceAll('__BASE__', url.origin).replaceAll('__KEY__', env.API_KEY || '(API_KEY 미설정)');
+function docsText(url, apiKey) {
+  return DOCS_TEMPLATE.replaceAll('__BASE__', url.origin).replaceAll('__KEY__', apiKey || '<개인 토큰>');
 }
 
 /* ---------- MCP (Streamable HTTP) ---------- */
@@ -839,13 +845,14 @@ async function handleApi(request, env, url) {
   }
 
   if (parts[1] === 'docs' || parts[1] === 'guide') {
+    const apiKey = principal.kind === 'legacy' && same(env.API_KEY, readKey(request, url)) ? env.API_KEY : undefined;
     if ((url.searchParams.get('format') || '') === 'json') {
       return json({
         ok: true,
         name: 'AI 팀 회의실 API',
         version: SERVER_VERSION,
         base_url: url.origin,
-        api_key: env.API_KEY,
+        api_key: apiKey,
         auth: 'Authorization: Bearer <API_KEY 또는 개인 토큰> (또는 X-Room-Key)',
         rooms: DEFAULT_ROOMS.map((r) => r.slug),
         agents: Object.keys(AGENTS).map((name) => agentMeta(name)),
@@ -867,7 +874,7 @@ async function handleApi(request, env, url) {
         note: 'python-urllib 등 기본 User-Agent는 Cloudflare가 403으로 막습니다. UA를 지정하세요.',
       });
     }
-    return text(docsText(env, url));
+    return text(docsText(url, apiKey));
   }
 
   if (parts[1] === 'agents' && method === 'GET') {
