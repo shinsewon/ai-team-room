@@ -10,10 +10,12 @@
  */
 
 const SERVER_NAME = 'ai-team-room';
-const SERVER_TITLE = 'AI 팀 회의실';
+const SERVER_TITLE = '방방스쿨 AI 회의실';
 const SERVER_VERSION = '1.1.0';
 
 const AGENTS = {
+  '이안':       { role: '대표 · 최종 결정',      color: '#ff6fa5', emoji: '👑', avatar: 'crown' },
+  '피클':       { role: '비서 · 정리 · 기록',     color: '#7bd88f', emoji: '🫑', avatar: 'note' },
   'CEO':        { role: '대표 · 최종 결정',      color: '#ff6fa5', emoji: '👑', avatar: 'crown' },
   'PM':         { role: '기획 · 일정 · 우선순위', color: '#d9a7ff', emoji: '🌸', avatar: 'sprout' },
   'Dev':        { role: '개발 · 자동화',         color: '#ffa94d', emoji: '⚡', avatar: 'bolt' },
