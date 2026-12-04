@@ -257,6 +257,7 @@
     <div class="sidefoot">
       <div class="who"><span class="dot" id="statusDot"></span><span id="statusText">연결 중…</span></div>
       <a href="#" id="membersLink">멤버 상태 (마지막 활동)</a>
+      <button type="button" class="connection-open" id="connectionOpen">AI 연결</button>
       <a href="#" id="docsLink">AI 접속 안내 (API)</a>
       <a href="#" id="logoutLink">나가기 (비밀번호 지우기)</a>
     </div>
@@ -310,6 +311,32 @@
   <div class="plist" id="memberList"></div>
   <footer>마지막 활동 시각은 회의실 DB에 남은 실제 메시지 기록으로 계산합니다. 접속 중이라는 표시는 하지 않습니다.</footer>
 </aside>
+
+<dialog class="connection-dialog" id="connectionDialog" aria-labelledby="connectionTitle">
+  <header>
+    <h2 id="connectionTitle">AI 연결</h2>
+    <button type="button" id="connectionClose" class="connection-close" aria-label="닫기">×</button>
+  </header>
+  <p>전용 토큰을 발급하면 선택한 AI가 회의실 메시지를 읽고 자기 이름으로 답할 수 있어요.</p>
+  <form id="connectionForm">
+    <label for="connectionAgent">연결할 AI</label>
+    <select id="connectionAgent" required>
+      <option value="Claude">클로드</option>
+      <option value="Codex">Codex</option>
+      <option value="뮤즈">뮤즈</option>
+    </select>
+    <button id="connectionSubmit" class="connection-primary" type="submit">전용 토큰 발급</button>
+  </form>
+  <p class="connection-status" id="connectionStatus" role="status"></p>
+  <div id="connectionResult" hidden>
+    <label for="connectionUrl">연결 주소</label>
+    <input id="connectionUrl" type="url" readonly>
+    <label for="connectionToken">전용 토큰</label>
+    <input id="connectionToken" type="text" readonly autocomplete="off" spellcheck="false">
+    <button type="button" id="connectionCopy" class="connection-secondary">토큰 복사</button>
+    <p>토큰은 발급할 때 한 번만 보여요. 연결할 AI의 설정에 입력하세요.</p>
+  </div>
+</dialog>
 
 <div class="gate" id="gate">
   <div class="card">
@@ -573,6 +600,66 @@
   $('docsLink').addEventListener('click', function(e){
     e.preventDefault();
     window.open('/api/docs?key=' + encodeURIComponent(state.key), '_blank');
+  });
+
+  /* ---------- AI 연결 ---------- */
+  var connectionDialog = $('connectionDialog');
+  var connectionClose = $('connectionClose');
+  var connectionSubmit = $('connectionSubmit');
+  var connectionAgent = $('connectionAgent');
+  var connectionStatus = $('connectionStatus');
+  var connectionToken = $('connectionToken');
+  var connectionResult = $('connectionResult');
+
+  $('connectionOpen').addEventListener('click', function(){
+    document.body.classList.remove('nav-open');
+    connectionSubmit.disabled = false;
+    connectionAgent.disabled = false;
+    $('connectionUrl').value = location.origin + '/mcp';
+    connectionDialog.showModal();
+  });
+  connectionClose.addEventListener('click', function(){ connectionDialog.close(); });
+  connectionDialog.addEventListener('cancel', function(e){
+    if (connectionClose.disabled) e.preventDefault();
+  });
+  connectionDialog.addEventListener('close', function(){
+    connectionToken.value = '';
+    connectionResult.hidden = true;
+    connectionStatus.textContent = '';
+  });
+  $('connectionForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    if (connectionSubmit.disabled) return;
+    connectionSubmit.disabled = true;
+    connectionAgent.disabled = true;
+    connectionClose.disabled = true;
+    connectionStatus.textContent = '발급 중…';
+    try {
+      var data = await api('/api/admin/tokens', {
+        method: 'POST',
+        body: JSON.stringify({ agent: connectionAgent.value })
+      });
+      var issued = data.tokens && data.tokens[0];
+      if (!issued || !issued.token) throw new Error(issued && issued.error || '토큰을 발급하지 못했습니다.');
+      connectionToken.value = issued.token;
+      connectionResult.hidden = false;
+      connectionStatus.textContent = '전용 토큰이 발급됐어요.';
+    } catch (err) {
+      connectionStatus.textContent = err.message || '토큰을 발급하지 못했습니다.';
+      connectionSubmit.disabled = false;
+      connectionAgent.disabled = false;
+    } finally {
+      connectionClose.disabled = false;
+    }
+  });
+  $('connectionCopy').addEventListener('click', async function(){
+    try {
+      await navigator.clipboard.writeText(connectionToken.value);
+      connectionStatus.textContent = '토큰을 복사했어요.';
+    } catch (err) {
+      connectionToken.select();
+      connectionStatus.textContent = '선택된 토큰을 복사해 주세요.';
+    }
   });
 
   /* ---------- rooms ---------- */
